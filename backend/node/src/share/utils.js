@@ -33,7 +33,7 @@ const isObject = obj => typeof obj === 'object' && obj !== null;
 const isObjectEmpty = obj => {
     if(obj == null) return true;
 
-    if(!(obj && Object.isObject(obj))) throw new Error('The parameter passed in to function isObjectEmpty is not an object');
+    if(!(obj && isObject(obj))) throw new Error('The parameter passed in to function isObjectEmpty is not an object');
 
     if(Object.keys(obj).length === 0) return true;
 

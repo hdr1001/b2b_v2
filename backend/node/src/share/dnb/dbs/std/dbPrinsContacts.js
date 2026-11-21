@@ -75,25 +75,19 @@ function createCustPrin(objPrin) {
     }
 
     //Miscellaneous
-    oRet.assn_start_date = objPrin.associationStartDate;
     oRet.gender = objPrin.gender?.description;
+    oRet.assn_start_date = objPrin.associationStartDate;
 
     //Level 3 fields
     //First override the subject type guessed above
     if(objPrin.subjectType) oRet.type = objPrin.subjectType;
 
     oRet.birthdate = objPrin.birthDate;
+    oRet.tel = objPrin.telephones?.[0]?.telephoneNumber;
     oRet.natl = objPrin.nationality?.isoAlpha2Code;
     oRet.sign_auth = objPrin.isSigningAuthority;
     oRet.bkr_hist = objPrin.hasBankruptcyHistory;
     oRet.dsq = objPrin.isDisqualifiedDirector;
-
-    //List the principal's telephone numbers
-    const tels = objPrin.telephones;
-
-    if(Array.isArray(tels) && tels.length > 0) {
-        oRet.tel = tels.map(resp => resp.telephoneNumber).join(', ')
-    }
 
     //Responsible areas is implemented a bit wonky
     if(Array.isArray(objPrin.responsibleAreasEntry)) {
@@ -108,7 +102,7 @@ function createCustPrin(objPrin) {
                 oRet.resp_area = objPrin.responsibleAreas[0].description;
             }
         }
-        else if(Object.isObject(objPrin.responsibleAreas)) {
+        else if(isObject(objPrin.responsibleAreas)) {
             oRet.resp_area = objPrin.responsibleAreas?.description;
         }
     }

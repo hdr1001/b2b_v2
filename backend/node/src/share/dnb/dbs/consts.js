@@ -172,10 +172,10 @@ const consts = {
             //level 1 and 2 
             'name', 'first_name', 'middle_name', 'last_name', 'pre_name', 'suff_name',
                 'utf8_name', 'utf8_first_name', 'utf8_last_name', 'utf8_name_lang', 'utf8_name_script',
-                'assn_start_date', 'gender', ' titles' , 'mgmt_resp', 'most_senior', 'type', 'duns',
+                'assn_start_date', 'gender', 'titles' , 'mgmt_resp', 'most_senior', 'type', 'duns',
 
             //level 3
-            'birthdate', 'natl', 'sign_auth', 'resp_area', 'bkr_hist', 'dsq' 
+            'birthdate', 'tel', 'natl', 'sign_auth', 'bkr_hist', 'dsq', 'resp_area' 
         ]
     },
     objs: {
