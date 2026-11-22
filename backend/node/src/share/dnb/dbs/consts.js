@@ -143,7 +143,10 @@ const consts = {
         hist: [ 'hist', 'history', 'history' ],
         dsq: [ 'dsq', 'disqualified', 'disqualified' ],
         titles: [ 'titles', 'titles', 'titles' ],
-        mgmt: [ 'mgmt', 'management', 'management' ]
+        mgmt: [ 'mgmt', 'management', 'management' ],
+        birth: [ 'birth', 'birth', 'birth' ],
+        res: [ 'res', 'residence', 'residence' ],
+        prin: [ 'prin', 'principal', 'principal']
     },
     prios: {
         summary: [ 32456, 32463, 32469, 32461, 33960, 32468, 32464 ], //Short profile, fin perf, strategy summary, ops summary, history, sales & marketing, geo reach 
@@ -168,14 +171,15 @@ const consts = {
         lglForm: [ 'code', 'desc' ],
         corpSize: [ 'value', 'curr', 'unit', 'reliab', 'infoScope' ],
         //Principals & Contacts data-elements
-        prins: [
+        prin: [
             //level 1 and 2 
             'name', 'first_name', 'middle_name', 'last_name', 'pre_name', 'suff_name',
                 'utf8_name', 'utf8_first_name', 'utf8_last_name', 'utf8_name_lang', 'utf8_name_script',
                 'assn_start_date', 'gender', 'titles' , 'mgmt_resp', 'most_senior', 'type', 'duns',
 
             //level 3
-            'birthdate', 'tel', 'natl', 'sign_auth', 'bkr_hist', 'dsq', 'resp_area' 
+            'birthdate', 'birth_addr', 'res_country_iso', 'tel', 'natl', 'sign_auth', 'bkr_hist', 'dsq',
+            'pos', 'assn', 'resp_area' 
         ]
     },
     objs: {

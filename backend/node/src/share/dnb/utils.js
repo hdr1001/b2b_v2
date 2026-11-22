@@ -20,6 +20,9 @@
 //
 // *********************************************************************
 
+import { ElemLabel } from '../../../src/share/elemLabel.js';
+import consts from './dbs/consts.js';
+
 //Right size an array to a specific length
 const rightSizeArr = (arr, targetLen) => {
     if(!Array.isArray(arr)) throw new Error('Parameter arr must be an array');
@@ -40,6 +43,46 @@ const rightSizeArr = (arr, targetLen) => {
     return arr.concat(new Array(targetLen - arr.length).fill(null));
 }
 
-export default {
-    rightSizeArr
+//Field to label
+const fldToLabel = (fld, labelSize, prefix) => {
+    let lbl;
+
+    //If a field is a compound field (i.e. contains an underscore), split it into its
+    //components and generate a label for each component, then join the labels with a space
+    if(fld.includes('_')) {
+        lbl = fld.split('_').map( fldPart => consts.labels[fldPart][labelSize] ).join(' ');
+    }
+    else {
+        lbl = consts.labels[fld][labelSize];
+    }
+
+    //Do not include the prefix if it is already part of the label
+    if(lbl.startsWith(prefix)) prefix = '';
+
+    return prefix ? `${prefix} ${lbl}` : lbl;
+}
+
+//Generate a label array
+const labelArr = (sLabel, numRepeat = 1) => new Array(numRepeat === -1 ? 1 : numRepeat).fill().map((elem, idx) => new ElemLabel(sLabel, numRepeat > 1 ? idx + 1 : null).toString());
+
+//Generate an array of labels for multiple labels passed in as an array
+const multLabelArr = (arrLabels, numRepeat) => {
+    if(!(Array.isArray(arrLabels) && arrLabels.length)) throw new Error('Parameter arrLabels must be an array and contain at least one element');
+
+    let retArr = new Array(arrLabels.length)
+        .fill()
+        .map((elem, idx) => labelArr( arrLabels[idx], numRepeat ));
+
+    //Transpose the array of arrays
+    retArr = retArr[0].map((_, colIdx) => retArr.map( row => row[colIdx] ));
+
+    //Flatten before returning
+    return retArr.flat();
+}
+
+export {
+    rightSizeArr,
+    fldToLabel,
+    labelArr,
+    multLabelArr
 };

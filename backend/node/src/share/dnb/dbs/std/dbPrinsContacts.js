@@ -21,8 +21,9 @@
 // *********************************************************************
 
 import { objToArr } from '../../../utils.js';
-import { isObject, isObjectEmpty } from '../../../../share/utils.js';
-import dnbUtils from '../../utils.js';
+import { isObject } from '../../../../share/utils.js';
+import { rightSizeArr, fldToLabel, multLabelArr } from '../../utils.js';
+import consts from '../consts.js';
 
 //Create a custom principal object from the D&B principal object
 function createCustPrin(objPrin) {
@@ -83,11 +84,19 @@ function createCustPrin(objPrin) {
     if(objPrin.subjectType) oRet.type = objPrin.subjectType;
 
     oRet.birthdate = objPrin.birthDate;
+    oRet.birth_addr = objPrin.birthAddress?.addressLocality?.name;
+    oRet.res_country_iso = objPrin.residenceCountry?.isoAlpha2Code;
     oRet.tel = objPrin.telephones?.[0]?.telephoneNumber;
     oRet.natl = objPrin.nationality?.isoAlpha2Code;
     oRet.sign_auth = objPrin.isSigningAuthority;
     oRet.bkr_hist = objPrin.hasBankruptcyHistory;
     oRet.dsq = objPrin.isDisqualifiedDirector;
+    oRet.pos = objPrin.positions?.[0]?.description;
+
+    //Summarize a principal's other associations
+    const assns = objPrin.associations;
+
+    if(Array.isArray(assns) && assns.length > 0) oRet.assn = assns.map(assn => assn.primaryName).slice(0, 5).join(', ')
 
     //Responsible areas is implemented a bit wonky
     if(Array.isArray(objPrin.responsibleAreasEntry)) {
@@ -124,9 +133,15 @@ function iniPrinArr(mostSenior, arrCurrPrin) {
 }
 
 function prinsToArr(arrPrins, arrFlds, numPrins, bLabel, labelSize) {
+    if(bLabel) {
+        const lblPrin = consts.labels.prin[labelSize];
+
+        return multLabelArr( arrFlds.map( fld => fldToLabel( fld, labelSize, lblPrin ) ), numPrins );
+    }
+
     const retArr = arrPrins.reduce((acc, princ) => acc.concat(objToArr( princ, arrFlds )), []);
 
-    return dnbUtils.rightSizeArr(retArr, numPrins === -1 ? -1 : arrFlds.length * numPrins);
+    return rightSizeArr(retArr, numPrins === -1 ? -1 : arrFlds.length * numPrins);
 }
 
 export default {

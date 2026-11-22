@@ -20,48 +20,10 @@
 //
 // *********************************************************************
 
-import { ElemLabel } from '../../../elemLabel.js';
 import { objToArr } from '../../../utils.js';
 import { regNumClassIsVAT } from '../../refData.js';
-import dnbUtils from '../../utils.js';
+import { rightSizeArr, fldToLabel, labelArr, multLabelArr } from '../../utils.js';
 import consts from '../consts.js';
-
-//Field to label
-const fldToLabel = (fld, labelSize, prefix) => {
-    let lbl;
-
-    //If a field is a compound field (i.e. contains an underscore), split it into its
-    //components and generate a label for each component, then join the labels with a space
-    if(fld.includes('_')) {
-        lbl = fld.split('_').map( fldPart => consts.labels[fldPart][labelSize] ).join(' ');
-    }
-    else {
-        lbl = consts.labels[fld][labelSize];
-    }
-
-    //Do not include the prefix if it is already part of the label
-    if(lbl.startsWith(prefix)) prefix = '';
-
-    return prefix ? `${prefix} ${lbl}` : lbl;
-}
-
-//Generate a label array
-const labelArr = (sLabel, numRepeat = 1) => new Array(numRepeat === -1 ? 1 : numRepeat).fill().map((elem, idx) => new ElemLabel(sLabel, numRepeat > 1 ? idx + 1 : null).toString());
-
-//Generate an array of labels for multiple labels passed in as an array
-const multLabelArr = (arrLabels, numRepeat) => {
-    if(!(Array.isArray(arrLabels) && arrLabels.length)) throw new Error('Parameter arrLabels must be an array and contain at least one element');
-
-    let retArr = new Array(arrLabels.length)
-        .fill()
-        .map((elem, idx) => labelArr( arrLabels[idx], numRepeat ));
-
-    //Transpose the array of arrays
-    retArr = retArr[0].map((_, colIdx) => retArr.map( row => row[colIdx] ));
-
-    //Flatten before returning
-    return retArr.flat();
-}
 
 //Return a LEI registration number object
 function objLeiRegNum(sLei) {
@@ -157,7 +119,7 @@ function tradeStylesToArr(
         .toSorted((ts1, ts2) => ts1.priority - ts2.priority)
         .map(ts => ts.name)
 
-    return dnbUtils.rightSizeArr(arrTSs, numTradeStyles);
+    return rightSizeArr(arrTSs, numTradeStyles);
 }
 
 //Function telsToArr returns an array containing telephone numbers of a predefined
@@ -181,7 +143,7 @@ function telsToArr(
     //Return an array of labels if bLabel is true
     if(bLabel) { return labelArr( sLabel, numTels ) }
 
-    return dnbUtils.rightSizeArr(arrTels.map(concatTel), numTels);
+    return rightSizeArr(arrTels.map(concatTel), numTels);
 }
 
 //Function actsToArr returns:
@@ -219,7 +181,7 @@ function actsToArr(
         })
         .reduce((acc, act) => acc.concat(objToArr(act, arrFlds)), []);
 
-    return dnbUtils.rightSizeArr(retArr, numActs === -1 ? -1 : arrFlds.length * numActs);
+    return rightSizeArr(retArr, numActs === -1 ? -1 : arrFlds.length * numActs);
 }
 
 //Function regNumsToArr returns:
@@ -261,7 +223,7 @@ function regNumsToArr(
     //Flatten the array with the requested values
     const retArr = arrRegNums.reduce((acc, regNum) => acc.concat(objToArr(regNum, arrFlds)), []);
 
-    return dnbUtils.rightSizeArr(retArr, numRegNums === -1 ? -1 : arrFlds.length * numRegNums);
+    return rightSizeArr(retArr, numRegNums === -1 ? -1 : arrFlds.length * numRegNums);
 }
 
 //Function stockExchsToArr returns an array, of predefined length, containing the
@@ -309,7 +271,7 @@ function stockExchsToArr(
         //Flatten the array with only requested values
         .reduce((acc, exch) => acc.concat(objToArr(exch, arrFlds)), []);
 
-    return dnbUtils.rightSizeArr(retArr, numStockExchs === -1 ? -1 : arrFlds.length * numStockExchs);
+    return rightSizeArr(retArr, numStockExchs === -1 ? -1 : arrFlds.length * numStockExchs);
 }
 
 //Function utf8NamesToArr returns an array, of predefined length, containing 
@@ -361,7 +323,7 @@ function utf8NamesToArr(
         //Flatten the array with only requested values
         .reduce((acc, summ) => acc.concat(objToArr(summ, arrFlds)), []);
 
-    return dnbUtils.rightSizeArr(retArr, numUtf8Names === -1 ? -1 : arrFlds.length * numUtf8Names);
+    return rightSizeArr(retArr, numUtf8Names === -1 ? -1 : arrFlds.length * numUtf8Names);
 }
 
 //Function addrsToArr returns an array, of one or multiple addresses, containing 
@@ -436,7 +398,7 @@ function addrsToArr(
         })
         .reduce((acc, fins) => acc.concat(objToArr(fins, arrFlds)), []);
 
-    return dnbUtils.rightSizeArr(retArr, arrFlds.length * numAddrs);
+    return rightSizeArr(retArr, arrFlds.length * numAddrs);
 }
 
 //
@@ -462,7 +424,7 @@ function emailsToArr(
     //Return an array of labels if bLabel is true
     if(bLabel) { return labelArr( sLabel, numEmails ) }
 
-    return dnbUtils.rightSizeArr(arrEmails.map(email => email.address), numEmails);
+    return rightSizeArr(arrEmails.map(email => email.address), numEmails);
 }
 
 //Function summariesToArr returns:
@@ -531,7 +493,7 @@ function summariesToArr(
         //Flatten the array with only requested values
         .reduce((acc, summ) => acc.concat(objToArr(summ, arrFlds)), []);
 
-    return dnbUtils.rightSizeArr(retArr, numSumms === -1 ? -1 : arrFlds.length * numSumms);
+    return rightSizeArr(retArr, numSumms === -1 ? -1 : arrFlds.length * numSumms);
 }
 
 //Function indsCodesToArr returns an array, of predefined length, containing 
@@ -598,7 +560,7 @@ function indsCodesToArr(
         .sort((elem1, elem2) => elem1.class_prio - elem2.class_prio || elem1.prio - elem2.prio)
         .reduce((acc, inds) => acc.concat(objToArr(inds, arrFlds)), []);
 
-    return dnbUtils.rightSizeArr(retArr, numIndsCodes === -1 ? -1 : arrFlds.length * numIndsCodes);
+    return rightSizeArr(retArr, numIndsCodes === -1 ? -1 : arrFlds.length * numIndsCodes);
 }
 
 //Function numEmplToArr returns an array, of predefined length, containing 
@@ -689,7 +651,7 @@ function numEmplToArr(
         .sort((elem1, elem2) => elem1.reliab_prio - elem2.reliab_prio || elem1.infoScope_prio - elem2.infoScope_prio)
         .reduce((acc, numEmpl) => acc.concat(objToArr(numEmpl, arrFlds)), []);
 
-    return dnbUtils.rightSizeArr(retArr, numNumEmpl === -1 ? -1 : arrFlds.length * numNumEmpl);
+    return rightSizeArr(retArr, numNumEmpl === -1 ? -1 : arrFlds.length * numNumEmpl);
 }
 
 //Function finsToYrlyRevArr returns an array, of predefined length, containing 
@@ -806,7 +768,7 @@ function finsToYrlyRevArr(
         .sort((elem1, elem2) => elem2.oDateFinStmt_to - elem1.oDateFinStmt_to || elem1.finStmt_reliab_prio - elem2.finStmt_reliab_prio || elem1.finStmt_infoScope_prio - elem2.finStmt_infoScope_prio)
         .reduce((acc, fins) => acc.concat(objToArr(fins, arrFlds)), []);
 
-    return dnbUtils.rightSizeArr(retArr, numYrlyRevs === -1 ? -1 : arrFlds.length * numYrlyRevs);
+    return rightSizeArr(retArr, numYrlyRevs === -1 ? -1 : arrFlds.length * numYrlyRevs);
 }
 
 //Function lglFormsToArr returns an array, of one or multiple legal forms, 
@@ -849,7 +811,7 @@ function lglFormsToArr(
         }))
         .reduce((acc, lglForm) => acc.concat(objToArr( lglForm, arrFlds )), []);
 
-    return dnbUtils.rightSizeArr(retArr, arrFlds.length * numLglForms);
+    return rightSizeArr(retArr, arrFlds.length * numLglForms);
 }
 
 //Function corpSizeToArr returns an array of size related data (number of employees,
