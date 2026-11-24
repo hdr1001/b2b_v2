@@ -24,6 +24,7 @@ import { sDateIsoToYYYYMMDD } from '../../../utils.js';
 import consts from '../consts.js';
 import ci from './dbCompInfo.js';
 import pc from './dbPrinsContacts.js';
+import hc from './dbHierConns.js';
 
 //Compile Data Block request & response information into a Map object
 //All API responses contain a inquiryDetail.blockIDs & blockStatus array
@@ -357,5 +358,16 @@ export default class DplDBs {
         if(!this.org.prins) this.org.prins = pc.iniPrinArr(this.org.mostSeniorPrincipal, this.org.currentPrincipals);
 
         return pc.prinsToArr(this.org.prins, arrFlds, numPrins, bLabel, labelSize);
+    }
+
+    //
+    /* Methods relevant for data block Hierarchies & Connections */
+    //
+
+    //Return an array, of predefined length, containing information about an entity's principals
+    corpLinkageToArr = (arrFlds, arrLinkLvls, bLabel, labelSize) => {
+        if(!this.org.corpLinks) this.org.corpLinks = hc.iniCorpLinks(this.org.corporateLinkage);
+console.log(this.org.corpLinks)
+        //return pc.prinsToArr(this.org.prins, arrFlds, numPrins, bLabel, labelSize);
     }
 }

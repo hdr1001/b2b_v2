@@ -132,6 +132,17 @@ function iniPrinArr(mostSenior, arrCurrPrin) {
     return arrPrin.concat(arrCurrPrin.map( createCustPrin ));
 }
 
+//Function prinsToArr returns an array, of predefined length, containing 
+//attributes as they relate to the principal's of a company
+//
+//The function returns fields as listed in consts.flds.prin
+//
+//The five function parameters
+//1. arrPrins, the principal array contructed in function iniPrinArr
+//2. arrFlds, the array of field names to include in the returned array
+//3. numPrins, the number of principals listed in the return array
+//4. bLabel, specify true for the element labels to be returned
+//5. labelSize, specify the length of the label string
 function prinsToArr(arrPrins, arrFlds, numPrins, bLabel, labelSize) {
     if(bLabel) {
         const lblPrin = consts.labels.prin[labelSize];
