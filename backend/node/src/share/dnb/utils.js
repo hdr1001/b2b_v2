@@ -41,7 +41,7 @@ const rightSizeArr = (arr, targetLen) => {
     //At this point, arr.length < targetLen must be true
     //Pad the returned array with empty array elements
     return arr.concat(new Array(targetLen - arr.length).fill(null));
-}
+};
 
 //Field to label
 const fldToLabel = (fld, labelSize, prefix) => {
@@ -60,7 +60,7 @@ const fldToLabel = (fld, labelSize, prefix) => {
     if(lbl.startsWith(prefix)) prefix = '';
 
     return prefix ? `${prefix} ${lbl}` : lbl;
-}
+};
 
 //Generate a label array
 const labelArr = (sLabel, numRepeat = 1) => new Array(numRepeat === -1 ? 1 : numRepeat).fill().map((elem, idx) => new ElemLabel(sLabel, numRepeat > 1 ? idx + 1 : null).toString());
@@ -78,11 +78,57 @@ const multLabelArr = (arrLabels, numRepeat) => {
 
     //Flatten before returning
     return retArr.flat();
-}
+};
+
+const createAddrObj = addr => {
+    //If the address is an array, use the first element
+    if(Array.isArray(addr) && addr.length) addr = addr[0];
+
+    //Destruct the address object
+    const { language, writingScript, addressCountry, continentalRegion, addressLocality,
+        minorTownName, addressRegion, addressCounty, streetAddress, postalCode, postalCodePosition,
+        streetNumber, streetName, postOfficeBox, isRegisteredAddress, latitude, longitude
+        //postalRoute, standardAddressCodes not implemented
+    } = addr;
+
+    const objAddr = {};
+
+    if(streetAddress?.line1) objAddr.line1 = streetAddress.line1;
+    if(streetAddress?.line2) objAddr.line2 = streetAddress.line2;
+
+    if(postalCode) objAddr.postalCode = postalCode;
+
+    if(addressLocality?.name) objAddr.town = addressLocality.name;
+
+    if(addressRegion?.abbreviatedName) objAddr.region_abbr = addressRegion.abbreviatedName; //Not in the multilingual addresses
+    if(addressRegion?.name) objAddr.region = addressRegion.name;
+
+    if(addressCountry?.isoAlpha2Code) objAddr.country_iso = addressCountry.isoAlpha2Code;
+    if(addressCountry?.name) objAddr.country = addressCountry.name;
+
+    if(continentalRegion?.name) objAddr.continent = continentalRegion.name;
+console.log(addr)
+    if(streetNumber) objAddr.street_num = streetNumber;
+    if(streetName) objAddr.street_name = streetName;
+    if(minorTownName) objAddr.minor_town = minorTownName;
+    if(addressCounty?.name) objAddr.county = addressCounty.name;
+    if(addressRegion?.isoSubDivisionName) objAddr.region_iso_name = addressRegion.isoSubDivisionName;
+    if(addressRegion?.isoSubDivisionCode) objAddr.region_iso_code = addressRegion.isoSubDivisionCode;
+    if(postalCodePosition?.dnbCode) objAddr.postalCode_pos = postalCodePosition.dnbCode;
+    if(postOfficeBox?.postOfficeBoxNumber) objAddr.poBox = postOfficeBox.postOfficeBoxNumber;
+    if(isRegisteredAddress) objAddr.is_reg_addr = isRegisteredAddress;
+    if(latitude) objAddr.lat = latitude;
+    if(longitude) objAddr.long = longitude;
+    if(language?.description) objAddr.lang = language.description;
+    if(writingScript?.description) objAddr.script = writingScript.description;
+
+    return objAddr;
+};
 
 export {
     rightSizeArr,
     fldToLabel,
     labelArr,
-    multLabelArr
+    multLabelArr,
+    createAddrObj
 };

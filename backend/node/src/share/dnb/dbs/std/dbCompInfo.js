@@ -22,7 +22,7 @@
 
 import { objToArr } from '../../../utils.js';
 import { regNumClassIsVAT } from '../../refData.js';
-import { rightSizeArr, fldToLabel, labelArr, multLabelArr } from '../../utils.js';
+import { rightSizeArr, fldToLabel, labelArr, multLabelArr, createAddrObj } from '../../utils.js';
 import consts from '../consts.js';
 
 //Return a LEI registration number object
@@ -355,50 +355,11 @@ function addrsToArr(
     }
 
     //This function will always return the address fields of all address objects passed in 
-    const numAddrs = arrAddrs.length;
-
     const retArr = arrAddrs
-        .map(addr => {
-            //If the address is an array, use the first element
-            if(Array.isArray(addr) && addr.length) addr = addr[0];
-
-            //Destruct the address object
-            const { language, writingScript, addressCountry, continentalRegion, addressLocality,
-                minorTownName, addressRegion, addressCounty, streetAddress, postalCode, postalCodePosition,
-                streetNumber, streetName, postOfficeBox, isRegisteredAddress, latitude, longitude
-                //postalRoute, standardAddressCodes not implemented
-            } = addr;
-
-            const objAddr = {};
-
-            if(streetNumber) objAddr.street_num = streetNumber;
-            if(streetName) objAddr.street_name = streetName;
-            if(streetAddress?.line1) objAddr.line1 = streetAddress.line1;
-            if(streetAddress?.line2) objAddr.line2 = streetAddress.line2;
-            if(addressLocality?.name) objAddr.town = addressLocality.name;
-            if(minorTownName) objAddr.minor_town = minorTownName;
-            if(addressCounty?.name) objAddr.county = addressCounty.name;
-            if(addressRegion?.name) objAddr.region = addressRegion.name;
-            if(addressRegion?.abbreviatedName) objAddr.region_abbr = addressRegion.abbreviatedName;
-            if(addressRegion?.isoSubDivisionName) objAddr.region_iso_name = addressRegion.isoSubDivisionName;
-            if(addressRegion?.isoSubDivisionCode) objAddr.region_iso_code = addressRegion.isoSubDivisionCode;
-            if(addressCountry?.name) objAddr.country = addressCountry.name;
-            if(addressCountry?.isoAlpha2Code) objAddr.country_iso = addressCountry.isoAlpha2Code;
-            if(continentalRegion?.name) objAddr.continent = continentalRegion.name;
-            if(postalCode) objAddr.postalCode = postalCode;
-            if(postalCodePosition?.dnbCode) objAddr.postalCode_pos = postalCodePosition.dnbCode;
-            if(postOfficeBox?.postOfficeBoxNumber) objAddr.poBox = postOfficeBox.postOfficeBoxNumber;
-            if(isRegisteredAddress) objAddr.is_reg_addr = isRegisteredAddress;
-            if(latitude) objAddr.lat = latitude;
-            if(longitude) objAddr.long = longitude;
-            if(language?.description) objAddr.lang = language.description;
-            if(writingScript?.description) objAddr.script = writingScript.description;
-
-            return objAddr;
-        })
+        .map(createAddrObj)
         .reduce((acc, fins) => acc.concat(objToArr(fins, arrFlds)), []);
 
-    return rightSizeArr(retArr, arrFlds.length * numAddrs);
+    return rightSizeArr(retArr, arrFlds.length * arrAddrs.length);
 }
 
 //
