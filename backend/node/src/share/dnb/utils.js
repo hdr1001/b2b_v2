@@ -87,12 +87,15 @@ const createAddrObj = addr => {
     //Destruct the address object
     const { language, writingScript, addressCountry, continentalRegion, addressLocality,
         minorTownName, addressRegion, addressCounty, streetAddress, postalCode, postalCodePosition,
-        streetNumber, streetName, postOfficeBox, isRegisteredAddress, latitude, longitude
-        //postalRoute, standardAddressCodes not implemented
+        streetNumber, streetName, postOfficeBox, isRegisteredAddress, latitude, longitude,
+        geographicalPrecision //postalRoute, standardAddressCodes & statisticalArea not implemented
     } = addr;
 
     const objAddr = {};
 
+//console.log(addr?.b2bv2?.lbl)
+
+    //In all addresses. I.e. primary, registered, mailing, multilingual (prim & reg) and linkage
     if(streetAddress?.line1) objAddr.line1 = streetAddress.line1;
     if(streetAddress?.line2) objAddr.line2 = streetAddress.line2;
 
@@ -107,19 +110,32 @@ const createAddrObj = addr => {
     if(addressCountry?.name) objAddr.country = addressCountry.name;
 
     if(continentalRegion?.name) objAddr.continent = continentalRegion.name;
-console.log(addr)
+
+    if(language?.description) objAddr.lang = language.description; //Not in linkage addresses
+
+    //Not in multilingual registered & linkage addresses
     if(streetNumber) objAddr.street_num = streetNumber;
     if(streetName) objAddr.street_name = streetName;
-    if(minorTownName) objAddr.minor_town = minorTownName;
     if(addressCounty?.name) objAddr.county = addressCounty.name;
+    if(minorTownName) objAddr.minor_town = minorTownName;
+
+    //In primary, registered and mailing addresses
+    if(postOfficeBox?.postOfficeBoxNumber) objAddr.poBox_num = postOfficeBox?.postOfficeBoxNumber;
+    if(postalCodePosition?.dnbCode) objAddr.postalCode_pos = postalCodePosition.dnbCode;
+
+    //Solely in primary address
+    if(isRegisteredAddress) objAddr.is_reg_addr = isRegisteredAddress;
     if(addressRegion?.isoSubDivisionName) objAddr.region_iso_name = addressRegion.isoSubDivisionName;
     if(addressRegion?.isoSubDivisionCode) objAddr.region_iso_code = addressRegion.isoSubDivisionCode;
-    if(postalCodePosition?.dnbCode) objAddr.postalCode_pos = postalCodePosition.dnbCode;
-    if(postOfficeBox?.postOfficeBoxNumber) objAddr.poBox = postOfficeBox.postOfficeBoxNumber;
-    if(isRegisteredAddress) objAddr.is_reg_addr = isRegisteredAddress;
+    if(geographicalPrecision?.description) objAddr.precis = geographicalPrecision?.description;
     if(latitude) objAddr.lat = latitude;
     if(longitude) objAddr.long = longitude;
-    if(language?.description) objAddr.lang = language.description;
+
+    //Solely in registered address
+    if(streetAddress?.line3) objAddr.line1 = streetAddress.line3;
+    if(streetAddress?.line4) objAddr.line2 = streetAddress.line4;
+
+    //Solely in multilingual addresses
     if(writingScript?.description) objAddr.script = writingScript.description;
 
     return objAddr;

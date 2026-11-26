@@ -20,7 +20,8 @@
 //
 // *********************************************************************
 
-import { isObjectEmpty } from '../../../../share/utils.js';
+import { createAddrObj } from '../../utils.js';
+import { isObjectEmpty } from '../../../utils.js';
 
 //Initialize the custom principals array
 function iniCorpLinks(corporateLinkage) {
@@ -32,16 +33,29 @@ function iniCorpLinks(corporateLinkage) {
 
     if(!corporateLinkage) return corpLinks;
 
-    corpLinks.gblUlt = corporateLinkage.globalUltimate;
+    //Create the global ultimate object
+    corpLinks.gblUlt = createAddrObj(corporateLinkage.globalUltimate?.primaryAddress);
 
-    corpLinks.domUlt = corporateLinkage.domesticUltimate;
+    corpLinks.gblUlt.duns = corporateLinkage.globalUltimate?.duns;
+    corpLinks.gblUlt.name = corporateLinkage.globalUltimate?.primaryName;
 
-    if(!isObjectEmpty(corporateLinkage.headQuarter)) {
-        corpLinks.oneLevelUp = corporateLinkage.headQuarter
+    //Create the domestic ultimate object
+    corpLinks.domUlt = createAddrObj(corporateLinkage.domesticUltimate?.primaryAddress);
+
+    corpLinks.gblUlt.duns = corporateLinkage.globalUltimate?.duns;
+    corpLinks.gblUlt.name = corporateLinkage.globalUltimate?.primaryName;
+
+    //Create the oneLevelUp object (i.e. HQ or parent)
+    let olu = corporateLinkage.parent;
+
+    if(!olu || isObjectEmpty(olu)) {
+        olu = corporateLinkage.headQuarter || {};
+        olu.hq = true;
     }
-    else {
-        corpLinks.oneLevelUp = corporateLinkage.parent
-    }
+
+    corpLinks.oneLevelUp = createAddrObj(olu.primaryAddress);
+    corpLinks.oneLevelUp.duns = olu.duns;
+    corpLinks.oneLevelUp.name = olu.primaryName;
 
     return corpLinks;
 }

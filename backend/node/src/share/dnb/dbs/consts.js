@@ -102,6 +102,8 @@ const consts = {
         num: [ 'num', 'number', 'number' ],
         line1: [ 'line 1', 'line 1', 'line 1' ],
         line2: [ 'line 2', 'line 2', 'line 2' ],
+        line3: [ 'line 3', 'line 3', 'line 3' ],
+        line4: [ 'line 4', 'line 4', 'line 4' ],
         county: [ 'county', 'county', 'county' ], 
         addr: [ 'addr', 'address', 'address' ],
         lat: [ 'lat', 'latitude', 'latitude' ],
@@ -146,7 +148,11 @@ const consts = {
         mgmt: [ 'mgmt', 'management', 'management' ],
         birth: [ 'birth', 'birth', 'birth' ],
         res: [ 'res', 'residence', 'residence' ],
-        prin: [ 'prin', 'principal', 'principal']
+        prin: [ 'prin', 'principal', 'principal' ],
+        one: [ 'one', 'one', 'one' ],
+        lvl: [ 'lvl', 'level', 'level' ],
+        up: [ 'up', 'up', 'up' ],
+        precis: [ 'precis', 'precision', 'precision' ]
     },
     prios: {
         summary: [ 32456, 32463, 32469, 32461, 33960, 32468, 32464 ], //Short profile, fin perf, strategy summary, ops summary, history, sales & marketing, geo reach 
@@ -166,8 +172,8 @@ const consts = {
         yrlyRev: [ 'finStmt_to_date', 'finStmt_infoScope', 'finStmt_infoScope_prio', 'finStmt_reliab',
                         'finStmt_reliab_prio', 'finStmt_unit', 'amt', 'curr', 'formatted_amt' ],
         addr: [ 'street_num' , 'street_name', 'line1', 'line2', 'town', 'minor_town', 'county', 'region',
-                    'region_abbr', 'region_iso_name', 'region_iso_code', 'country', 'country_iso',
-                    'continent', 'postalCode', 'postalCode_pos', 'poBox', 'lat', 'long', 'lang' ],
+                    'region_abbr', 'region_iso_name', 'region_iso_code', 'country', 'country_iso', 'continent', 
+                    'postalCode', 'postalCode_pos', 'poBox', 'lat', 'long', 'lang', 'precis' ],
         lglForm: [ 'code', 'desc' ],
         corpSize: [ 'value', 'curr', 'unit', 'reliab', 'infoScope' ],
         //Principals & Contacts data-elements
@@ -188,7 +194,7 @@ const consts = {
             reg: { attr: [ 'registeredAddress' ], lbl: 'reg' },
             mail: { attr: [ 'mailingAddress' ], lbl: 'mail' },
             utf8Prim: { attr: [ 'multilingualPrimaryAddress' ], lbl: 'utf8_prim' },
-            utf8Reg: { attr: [ 'multilingualRegisteredAddress' ], lbl: 'utf8_reg' }
+            utf8Reg: { attr: [ 'multilingualRegisteredAddress' ], lbl: 'utf8_reg' },
         },
         lglForm: {
             tbl197: { attr: [ 'businessEntityType' ], lbl: 'high_norm' },

@@ -266,10 +266,21 @@ export default class DplDBs {
     //Return an array, of predefined length, containing one or more addresses of the entity
     addrsToArr = (arrObjsAddr, arrFlds, bLabel, labelSize) => {
         //Convert the predefined address objects to Data Block references
-        //and save the consts.objs.addr attributes
         arrObjsAddr = arrObjsAddr.map(elem => {
-            const objAddr = this.dynDeref(elem.attr) || {};
+            let objAddr = this.dynDeref(elem.attr) || {};
 
+            //The code below is needed because the multilingual
+            //addresses come in arrays and objects are expcted
+            if(Array.isArray(objAddr)) {
+                if(objAddr.length) {
+                    objAddr = objAddr[0]
+                }
+                else {
+                    objAddr = {}
+                }
+            }
+
+            //Save the consts.objs.addr attributes
             objAddr.b2bv2 = { ...elem };
 
             return objAddr;
