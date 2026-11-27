@@ -31,7 +31,7 @@ function iniCorpLinks(corporateLinkage) {
         oneLevelUp: null
     };
 
-    if(!corporateLinkage) return corpLinks;
+    if(!corporateLinkage || isObjectEmpty(corporateLinkage)) return corpLinks;
 
     //Create the global ultimate object
     corpLinks.gblUlt = createAddrObj(corporateLinkage.globalUltimate?.primaryAddress);

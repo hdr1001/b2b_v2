@@ -21,6 +21,7 @@
 // *********************************************************************
 
 import { ElemLabel } from '../../../src/share/elemLabel.js';
+import { isObject } from '../utils.js';
 import consts from './dbs/consts.js';
 
 //Right size an array to a specific length
@@ -81,8 +82,13 @@ const multLabelArr = (arrLabels, numRepeat) => {
 };
 
 const createAddrObj = addr => {
-    //If the address is an array, use the first element
-    if(Array.isArray(addr) && addr.length) addr = addr[0];
+    //Note that the multilingual address objects are delivered in arrays.
+    //This function expects parameter addr to be an object. An error will
+    //be thrown if the argumnent passed in is not an object (null is not
+    //considered valid either). So, when invoking this function, please
+    //know that some prep work might be necessary. See method addrsToArr
+    //for an example.
+    if(!isObject(addr)) throw new Error('Parameter addr must be an object');
 
     //Destruct the address object
     const { language, writingScript, addressCountry, continentalRegion, addressLocality,
@@ -95,7 +101,7 @@ const createAddrObj = addr => {
 
 //console.log(addr?.b2bv2?.lbl)
 
-    //In all addresses. I.e. primary, registered, mailing, multilingual (prim & reg) and linkage
+    //Relevant for all addresses. I.e. primary, registered, mailing, multilingual (prim & reg) and linkage
     if(streetAddress?.line1) objAddr.line1 = streetAddress.line1;
     if(streetAddress?.line2) objAddr.line2 = streetAddress.line2;
 
@@ -120,7 +126,7 @@ const createAddrObj = addr => {
     if(minorTownName) objAddr.minor_town = minorTownName;
 
     //In primary, registered and mailing addresses
-    if(postOfficeBox?.postOfficeBoxNumber) objAddr.poBox_num = postOfficeBox?.postOfficeBoxNumber;
+    if(postOfficeBox?.postOfficeBoxNumber) objAddr.poBox = postOfficeBox?.postOfficeBoxNumber;
     if(postalCodePosition?.dnbCode) objAddr.postalCode_pos = postalCodePosition.dnbCode;
 
     //Solely in primary address
