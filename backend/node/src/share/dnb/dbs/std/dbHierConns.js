@@ -20,8 +20,8 @@
 //
 // *********************************************************************
 
-import { createAddrObj } from '../../utils.js';
-import { isObjectEmpty } from '../../../utils.js';
+import { createAddrObj, fldToLabel } from '../../utils.js';
+import { isObjectEmpty, objToArr } from '../../../utils.js';
 
 //Initialize the custom principals array
 function iniCorpLinks(corporateLinkage) {
@@ -42,24 +42,58 @@ function iniCorpLinks(corporateLinkage) {
     //Create the domestic ultimate object
     corpLinks.domUlt = createAddrObj(corporateLinkage.domesticUltimate?.primaryAddress);
 
-    corpLinks.gblUlt.duns = corporateLinkage.globalUltimate?.duns;
-    corpLinks.gblUlt.name = corporateLinkage.globalUltimate?.primaryName;
+    corpLinks.domUlt.duns = corporateLinkage.domesticUltimate?.duns;
+    corpLinks.domUlt.name = corporateLinkage.domesticUltimate?.primaryName;
 
     //Create the oneLevelUp object (i.e. HQ or parent)
-    let olu = corporateLinkage.parent;
+    let olu = corporateLinkage.parent, oluIsHQ = false;
 
     if(!olu || isObjectEmpty(olu)) {
-        olu = corporateLinkage.headQuarter || {};
-        olu.hq = true;
+        if(corporateLinkage.headQuarter && !isObjectEmpty(corporateLinkage.headQuarter)) {
+            olu = corporateLinkage.headQuarter;
+            oluIsHQ = true;
+        }
+        else throw new Error('One level up linkage is neither parent nor HQ, 🤔');
     }
 
     corpLinks.oneLevelUp = createAddrObj(olu.primaryAddress);
     corpLinks.oneLevelUp.duns = olu.duns;
     corpLinks.oneLevelUp.name = olu.primaryName;
+    corpLinks.oneLevelUp.hq = oluIsHQ;
 
     return corpLinks;
 }
 
+function corpLinkageToArr(corpLink, arrLinkLvls, arrFlds, bLabel, labelSize) {
+    if(bLabel) {
+        return arrLinkLvls
+            .map(linkLvl => new Array(arrFlds.length).fill( linkLvl.lbl ))
+            .map(linkLvl => linkLvl.map((lvlLbl, idx) => `${lvlLbl}_${arrFlds[idx]}`))
+            .flat()
+            .map( fld => fldToLabel( fld, labelSize ) );
+    }
+
+    return arrLinkLvls
+        .map(lvl => {
+            let oLinkLvl = null;
+
+            //Try to dereference the corporate linkage object at the specified level
+            try {
+                oLinkLvl = corpLink[ lvl.attr[0] ]
+            }
+            catch(err) {
+                console.error(err.message)
+            }
+
+            //Convert linkage object to an array made up of the requested fields
+            if(oLinkLvl) return objToArr( oLinkLvl, arrFlds );
+
+            return new Array( arrFlds.length );
+        })
+        .flat();
+}
+
 export default {
-    iniCorpLinks
+    iniCorpLinks,
+    corpLinkageToArr
 };

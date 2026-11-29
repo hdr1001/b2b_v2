@@ -376,9 +376,9 @@ export default class DplDBs {
     //
 
     //Return an array, of predefined length, containing information about an entity's principals
-    corpLinkageToArr = (arrFlds, arrLinkLvls, bLabel, labelSize) => {
+    corpLinkageToArr = (arrLinkLvls, arrFlds, bLabel, labelSize) => {
         if(!this.org.corpLinks) this.org.corpLinks = hc.iniCorpLinks(this.org.corporateLinkage);
-console.log(this.org.corpLinks)
-        //return pc.prinsToArr(this.org.prins, arrFlds, numPrins, bLabel, labelSize);
+
+        return hc.corpLinkageToArr(this.org.corpLinks, arrLinkLvls, arrFlds, bLabel, labelSize);
     }
 }

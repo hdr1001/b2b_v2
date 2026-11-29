@@ -152,7 +152,8 @@ const consts = {
         one: [ 'one', 'one', 'one' ],
         lvl: [ 'lvl', 'level', 'level' ],
         up: [ 'up', 'up', 'up' ],
-        precis: [ 'precis', 'precision', 'precision' ]
+        precis: [ 'precis', 'precision', 'precision' ],
+        hq: [ 'hq', 'headquarter', 'headquarter']
     },
     prios: {
         summary: [ 32456, 32463, 32469, 32461, 33960, 32468, 32464 ], //Short profile, fin perf, strategy summary, ops summary, history, sales & marketing, geo reach 
@@ -186,6 +187,14 @@ const consts = {
             //level 3
             'birthdate', 'birth_addr', 'res_country_iso', 'tel', 'natl', 'sign_auth', 'bkr_hist', 'dsq',
             'pos', 'assn', 'resp_area' 
+        ],
+        linkLvl: [
+            //Entity attributes
+            'duns', 'name', 'hq',
+
+            //Address attributes
+            'line1', 'line2', 'postalCode', 'town', 'region', 'region_abbr', 'country', 'country_iso',
+            'continent'
         ]
     },
     objs: {
@@ -200,6 +209,11 @@ const consts = {
             tbl197: { attr: [ 'businessEntityType' ], lbl: 'high_norm' },
             tbl750: { attr: [ 'legalForm' ], lbl: 'norm' },
             tbl4: { attr: [ 'registeredDetails', 'legalForm' ], lbl: 'high_res' }
+        },
+        linkLvl: {
+            gblUlt: { attr: [ 'gblUlt' ], lbl: 'gbl_ult'},
+            domUlt: { attr: [ 'domUlt' ], lbl: 'dom_ult'},
+            oneLevelUp: { attr: [ 'oneLevelUp' ], lbl: 'one_lvl_up'},
         }
     }
 };
