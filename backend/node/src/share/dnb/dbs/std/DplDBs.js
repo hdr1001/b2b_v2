@@ -267,21 +267,17 @@ export default class DplDBs {
     addrsToArr = (arrObjsAddr, arrFlds, bLabel, labelSize) => {
         //Convert the predefined address objects to Data Block references
         arrObjsAddr = arrObjsAddr.map(elem => {
-            let objAddr = this.dynDeref(elem.attr) || {};
+            //Add a label property to the address object
+            const objAddr = { lbl: elem.lbl };
+
+            //Deref the addr object reference
+            objAddr.addr = this.dynDeref(elem.attr) || {};
 
             //The code below is needed because the multilingual
             //addresses come in arrays and objects are expcted
-            if(Array.isArray(objAddr)) {
-                if(objAddr.length) {
-                    objAddr = objAddr[0]
-                }
-                else {
-                    objAddr = {}
-                }
+            if(Array.isArray(objAddr.addr)) {
+                objAddr.addr = objAddr.addr.length ? objAddr.addr[0] : {};
             }
-
-            //Save the consts.objs.addr attributes
-            objAddr.b2bv2 = { ...elem };
 
             return objAddr;
         });

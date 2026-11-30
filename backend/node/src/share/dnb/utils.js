@@ -88,18 +88,16 @@ const createAddrObj = addr => {
     //considered valid either). So, when invoking this function, please
     //know that some prep work might be necessary. See method addrsToArr
     //for an example.
-    if(!isObject(addr)) throw new Error('Parameter addr must be an object');
+    if(!isObject(addr.addr)) throw new Error('Parameter addr must be an object');
 
     //Destruct the address object
     const { language, writingScript, addressCountry, continentalRegion, addressLocality,
         minorTownName, addressRegion, addressCounty, streetAddress, postalCode, postalCodePosition,
         streetNumber, streetName, postOfficeBox, isRegisteredAddress, latitude, longitude,
         geographicalPrecision //postalRoute, standardAddressCodes & statisticalArea not implemented
-    } = addr;
+    } = addr.addr;
 
-    const objAddr = {};
-
-//console.log(addr?.b2bv2?.lbl)
+    const objAddr = { lbl: addr.lbl };
 
     //Relevant for all addresses. I.e. primary, registered, mailing, multilingual (prim & reg) and linkage
     if(streetAddress?.line1) objAddr.line1 = streetAddress.line1;
@@ -119,30 +117,43 @@ const createAddrObj = addr => {
 
     if(language?.description) objAddr.lang = language.description; //Not in linkage addresses
 
-    //Not in multilingual registered & linkage addresses
-    if(streetNumber) objAddr.street_num = streetNumber;
-    if(streetName) objAddr.street_name = streetName;
-    if(addressCounty?.name) objAddr.county = addressCounty.name;
-    if(minorTownName) objAddr.minor_town = minorTownName;
+    //Only in a primary, registered, mailing or multilingual primary address
+    if(
+        objAddr.lbl === consts.objs.addr.prim.lbl || objAddr.lbl === consts.objs.addr.reg.lbl ||
+        objAddr.lbl === consts.objs.addr.mail.lbl || objAddr.lbl === consts.objs.addr.utf8Prim.lbl
+    ) {
+        if(streetNumber) objAddr.street_num = streetNumber;
+        if(streetName) objAddr.street_name = streetName;
+        if(addressCounty?.name) objAddr.county = addressCounty.name;
+        if(minorTownName) objAddr.minor_town = minorTownName;
 
-    //In primary, registered and mailing addresses
-    if(postOfficeBox?.postOfficeBoxNumber) objAddr.poBox = postOfficeBox?.postOfficeBoxNumber;
-    if(postalCodePosition?.dnbCode) objAddr.postalCode_pos = postalCodePosition.dnbCode;
+        //Only in primary, registered or mailing
+        if(objAddr.lbl !== consts.objs.addr.utf8Prim.lbl) {
+            if(postOfficeBox?.postOfficeBoxNumber) objAddr.poBox = postOfficeBox?.postOfficeBoxNumber;
+            if(postalCodePosition?.dnbCode) objAddr.postalCode_pos = postalCodePosition.dnbCode;
+        }
 
-    //Solely in primary address
-    if(isRegisteredAddress) objAddr.is_reg_addr = isRegisteredAddress;
-    if(addressRegion?.isoSubDivisionName) objAddr.region_iso_name = addressRegion.isoSubDivisionName;
-    if(addressRegion?.isoSubDivisionCode) objAddr.region_iso_code = addressRegion.isoSubDivisionCode;
-    if(geographicalPrecision?.description) objAddr.precis = geographicalPrecision?.description;
-    if(latitude) objAddr.lat = latitude;
-    if(longitude) objAddr.long = longitude;
+        //Only in primary
+        if(objAddr.lbl === consts.objs.addr.prim.lbl) {
+            if(isRegisteredAddress) objAddr.is_reg_addr = isRegisteredAddress;
+            if(addressRegion?.isoSubDivisionName) objAddr.region_iso_name = addressRegion.isoSubDivisionName;
+            if(addressRegion?.isoSubDivisionCode) objAddr.region_iso_code = addressRegion.isoSubDivisionCode;
+            if(geographicalPrecision?.description) objAddr.precis = geographicalPrecision?.description;
+            if(latitude) objAddr.lat = latitude;
+            if(longitude) objAddr.long = longitude;
+        }
 
-    //Solely in registered address
-    if(streetAddress?.line3) objAddr.line1 = streetAddress.line3;
-    if(streetAddress?.line4) objAddr.line2 = streetAddress.line4;
+        //Only in registered
+        if(objAddr.lbl === consts.objs.addr.reg.lbl) {
+            if(streetAddress?.line3) objAddr.line1 = streetAddress.line3;
+            if(streetAddress?.line4) objAddr.line2 = streetAddress.line4;
+        }
+    }
 
-    //Solely in multilingual addresses
-    if(writingScript?.description) objAddr.script = writingScript.description;
+    //Only in multilingual addresses
+    if(objAddr.lbl === consts.objs.addr.utf8Prim.lbl || objAddr.lbl === consts.objs.addr.utf8Reg.lbl) {
+        if(writingScript?.description) objAddr.script = writingScript.description;
+    }
 
     return objAddr;
 };

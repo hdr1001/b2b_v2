@@ -22,8 +22,9 @@
 
 import { createAddrObj, fldToLabel } from '../../utils.js';
 import { isObjectEmpty, objToArr } from '../../../utils.js';
+import consts from '../consts.js';
 
-//Initialize the custom principals array
+//Initialize the custom corporate linkage levels object
 function iniCorpLinks(corporateLinkage) {
     const corpLinks = {
         gblUlt: null,
@@ -34,16 +35,24 @@ function iniCorpLinks(corporateLinkage) {
     if(!corporateLinkage || isObjectEmpty(corporateLinkage)) return corpLinks;
 
     //Create the global ultimate object
-    corpLinks.gblUlt = createAddrObj(corporateLinkage.globalUltimate?.primaryAddress);
+    corpLinks.gblUlt = createAddrObj({
+        lbl: consts.objs.linkLvl.gblUlt.lbl,
+        addr: corporateLinkage.globalUltimate?.primaryAddress
+    });
 
     corpLinks.gblUlt.duns = corporateLinkage.globalUltimate?.duns;
     corpLinks.gblUlt.name = corporateLinkage.globalUltimate?.primaryName;
+    corpLinks.gblUlt.lbl = consts.objs.linkLvl.gblUlt.lbl;
 
     //Create the domestic ultimate object
-    corpLinks.domUlt = createAddrObj(corporateLinkage.domesticUltimate?.primaryAddress);
+    corpLinks.domUlt = createAddrObj({
+        lbl: consts.objs.linkLvl.domUlt.lbl,
+        addr: corporateLinkage.domesticUltimate?.primaryAddress
+    });
 
     corpLinks.domUlt.duns = corporateLinkage.domesticUltimate?.duns;
     corpLinks.domUlt.name = corporateLinkage.domesticUltimate?.primaryName;
+    corpLinks.domUlt.lbl = consts.objs.linkLvl.domUlt.lbl;
 
     //Create the oneLevelUp object (i.e. HQ or parent)
     let olu = corporateLinkage.parent, oluIsHQ = false;
@@ -56,14 +65,28 @@ function iniCorpLinks(corporateLinkage) {
         else throw new Error('One level up linkage is neither parent nor HQ, 🤔');
     }
 
-    corpLinks.oneLevelUp = createAddrObj(olu.primaryAddress);
+    corpLinks.oneLevelUp = createAddrObj({
+        lbl: consts.objs.linkLvl.oneLevelUp.lbl,
+        addr: olu.primaryAddress
+    });
+
     corpLinks.oneLevelUp.duns = olu.duns;
     corpLinks.oneLevelUp.name = olu.primaryName;
     corpLinks.oneLevelUp.hq = oluIsHQ;
+    corpLinks.oneLevelUp.lbl = consts.objs.linkLvl.domUlt.lbl;
 
     return corpLinks;
 }
 
+//Function corpLinkageToArr returns an array containing one or more
+//linkage levels. (exhaustive listing see consts.objs.linkLvl)
+//
+//The five function parameters
+//1. corpLink, reference to the custom corporate linkage levels object
+//2. arrLinkLvls, list of the linkage levels to return
+//3. arrFlds, the array of field names to include in the returned array
+//4. bLabel, specify true for the element labels to be returned
+//5. labelSize, specify the length of the label string
 function corpLinkageToArr(corpLink, arrLinkLvls, arrFlds, bLabel, labelSize) {
     if(bLabel) {
         return arrLinkLvls

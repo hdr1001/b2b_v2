@@ -343,7 +343,7 @@ function addrsToArr(
 {
     if(bLabel) {
         return arrAddrs
-            .map(addr => fldToLabel(addr.b2bv2?.lbl, labelSize) || "")
+            .map(addr => fldToLabel(addr.lbl, labelSize) || "")
             .map(addrLblPrefix => {
                 let lblAddr = consts.labels.addr[labelSize];
 
