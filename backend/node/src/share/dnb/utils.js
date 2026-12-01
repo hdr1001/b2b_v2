@@ -81,6 +81,9 @@ const multLabelArr = (arrLabels, numRepeat) => {
     return retArr.flat();
 };
 
+//Create an address object from a D&B address object. The address passed in is expected
+//to have a structure this: { lbl: <label>, addr: <address object> }. The label is used
+//to determine which fields are relevant for the address object.
 const createAddrObj = addr => {
     //Note that the multilingual address objects are delivered in arrays.
     //This function expects parameter addr to be an object. An error will

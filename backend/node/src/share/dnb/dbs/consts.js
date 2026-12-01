@@ -159,7 +159,8 @@ const consts = {
         summary: [ 32456, 32463, 32469, 32461, 33960, 32468, 32464 ], //Short profile, fin perf, strategy summary, ops summary, history, sales & marketing, geo reach 
         indsCodeClass: [ 43665, 29104, 3599, 399 ], //NACE v2.1, NACE v2, D&B Industry Code, SIC 87
         reliability: [ 9092, 9094, 9093 ], //Preferred reliability codes; actual, modelled, estimated
-        infoScope: [ 9066, 9068, 9067, 36430, 36429 ] //individual, HQ, consolidated, empl here/total
+        infoScope: [ 9066, 9068, 9067, 36430, 36429 ], //individual, HQ, consolidated, empl here/total
+        corpLinkageRoles: [ 12775, 12774, 12773, 9141, 9159, 12771, 12769, 9140, 12770, 9142 ] //global ult, domestic ult, parent, parent/HQ, subsidiary, HQ, branch, branch/division, division, single location
     },
     flds: {
         //Company information data-elements
@@ -195,7 +196,8 @@ const consts = {
             //Address attributes
             'line1', 'line2', 'postalCode', 'town', 'region', 'region_abbr', 'country', 'country_iso',
             'continent'
-        ]
+        ],
+        linkRole: [ 'desc', 'code', 'prio' ]
     },
     objs: {
         addr: {

@@ -371,10 +371,13 @@ export default class DplDBs {
     /* Methods relevant for data block Hierarchies & Connections */
     //
 
-    //Return an array, of predefined length, containing information about an entity's principals
+    //Return an array containing information about an entity's linkage levels
     corpLinkageToArr = (arrLinkLvls, arrFlds, bLabel, labelSize) => {
         if(!this.org.corpLinks) this.org.corpLinks = hc.iniCorpLinks(this.org.corporateLinkage);
 
         return hc.corpLinkageToArr(this.org.corpLinks, arrLinkLvls, arrFlds, bLabel, labelSize);
     }
+
+    //Return an array, of predefined length, containing information about an entity's linkage roles
+    corpLinkageRolesToArr = (arrFlds, numRoles, bLabel, labelSize) => hc.corpLinkageRolesToArr(this.org.corporateLinkage, arrFlds, numRoles, bLabel, labelSize);
 }
