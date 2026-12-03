@@ -27,9 +27,9 @@ import consts from '../consts.js';
 //Initialize the custom corporate linkage levels object
 function iniCorpLinks(corporateLinkage) {
     const corpLinks = {
-        gblUlt: null,
-        domUlt: null,
-        oneLevelUp: null
+        gblUlt: {},
+        domUlt: {},
+        oneLevelUp: {}
     };
 
     if(!corporateLinkage || isObjectEmpty(corporateLinkage)) return corpLinks;
@@ -86,7 +86,11 @@ function iniCorpLinks(corporateLinkage) {
 //
 //The five function parameters
 //1. corpLink, reference to the custom corporate linkage levels object
+//   custom object { gblUlt: { ... }, domUlt: { ... }, oneLevelUp: { ... } }, levels can be {}
 //2. arrLinkLvls, list of the linkage levels to return
+//   custom array [ {}, {}, ... ], each element is an object with the following properties:
+//   - attr: array of the linkage level attribute name in the custom corporate linkage object
+//   - lbl: label for the linkage level
 //3. arrFlds, the array of field names to include in the returned array
 //4. bLabel, specify true for the element labels to be returned
 //5. labelSize, specify the length of the label string
@@ -128,32 +132,32 @@ function corpLinkageRolesToArr(corpLink, arrFlds, numRoles, bLabel, labelSize) {
             .map( fld => fldToLabel( fld, labelSize ) );
     }
 
-    if(!corpLink || !corpLink.familytreeRolesPlayed || !corpLink.familytreeRolesPlayed.length ) {
-        return new Array((numRoles === -1 ? 0 : numRoles) * arrFlds.length);
+    let retArr = [];
+
+    if(corpLink && corpLink.familytreeRolesPlayed && corpLink.familytreeRolesPlayed.length ) {
+        retArr = corpLink.familytreeRolesPlayed
+            .map(elem => {
+                //Default priority is 0
+                let prio = 0;
+
+                //Calculate the priority level 
+                prio = consts.prios.corpLinkageRoles.findIndex(prio => prio === elem.dnbCode);
+
+                //Create the custom object. Priority values will range
+                //from -1 to (arrPrios.length - 1). A prio value of -1 
+                //indicates no priority. Push the value back to the
+                //length of the priority array
+                return {
+                    desc: elem.description,
+                    code: elem.dnbCode,
+                    prio: prio === -1 ? consts.prios.corpLinkageRoles.length : prio 
+                }
+            })
+            //Sort the summary objects based on priority
+            .sort((elem1, elem2) => elem1.prio - elem2.prio)
+            //Flatten the array with only requested values
+            .reduce((acc, role) => acc.concat(objToArr(role, arrFlds)), []);
     }
-
-    const retArr = corpLink.familytreeRolesPlayed
-        .map(elem => {
-            //Default priority is 0
-            let prio = 0;
-
-            //Calculate the priority level 
-            prio = consts.prios.corpLinkageRoles.findIndex(prio => prio === elem.dnbCode);
-
-            //Create the custom object. Priority values will range
-            //from -1 to (arrPrios.length - 1). A prio value of -1 
-            //indicates no priority. Push the value back to the
-            //length of the priority array
-            return {
-                desc: elem.description,
-                code: elem.dnbCode,
-                prio: prio === -1 ? consts.prios.corpLinkageRoles.length : prio 
-            }
-        })
-        //Sort the summary objects based on priority
-        .sort((elem1, elem2) => elem1.prio - elem2.prio)
-        //Flatten the array with only requested values
-        .reduce((acc, role) => acc.concat(objToArr(role, arrFlds)), []);
 
     return rightSizeArr(retArr, numRoles === -1 ? -1 : arrFlds.length * numRoles);
 }
