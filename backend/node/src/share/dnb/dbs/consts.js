@@ -153,7 +153,10 @@ const consts = {
         lvl: [ 'lvl', 'level', 'level' ],
         up: [ 'up', 'up', 'up' ],
         precis: [ 'precis', 'precision', 'precision' ],
-        hq: [ 'hq', 'headquarter', 'headquarter']
+        hq: [ 'hq', 'headquarter', 'headquarter'],
+        role: [ 'role', 'role', 'role' ],
+        corp: [ 'corp', 'corporate', 'corporate' ],
+        struct: [ 'struct', 'structure', 'structure' ],
     },
     prios: {
         summary: [ 32456, 32463, 32469, 32461, 33960, 32468, 32464 ], //Short profile, fin perf, strategy summary, ops summary, history, sales & marketing, geo reach 

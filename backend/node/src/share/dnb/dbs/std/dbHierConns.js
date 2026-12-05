@@ -20,7 +20,7 @@
 //
 // *********************************************************************
 
-import { createAddrObj, fldToLabel, rightSizeArr } from '../../utils.js';
+import { createAddrObj, fldToLabel, multLabelArr, rightSizeArr } from '../../utils.js';
 import { isObjectEmpty, objToArr } from '../../../utils.js';
 import consts from '../consts.js';
 
@@ -125,11 +125,9 @@ function corpLinkageToArr(corpLink, arrLinkLvls, arrFlds, bLabel, labelSize) {
 
 function corpLinkageRolesToArr(corpLink, arrFlds, numRoles, bLabel, labelSize) {
     if(bLabel) {
-        return new Array(numRoles)
-            .fill()
-            .map((elem, idx) => arrFlds.map(fld => `${consts.objs.linkRole[idx].lbl}_${fld}`))
-            .flat()
-            .map( fld => fldToLabel( fld, labelSize ) );
+        const lblRole = consts.labels.corp[labelSize] + ' ' + consts.labels.struct[labelSize] + ' ' + consts.labels.role[labelSize];
+
+        return multLabelArr( arrFlds.map( fld => fldToLabel( fld, labelSize, lblRole )), numRoles );
     }
 
     let retArr = [];
