@@ -26,20 +26,40 @@ import { opendir, readFile } from 'node:fs/promises';
 import { setTimeout } from 'node:timers/promises';
 import path from 'node:path';
 
-const inputDir = path.resolve('/mnt/c/'); // Replace with your directory path
+const inputDir = path.resolve('/mnt/c/temp/test/data'); // Replace with your directory path
 const MAX_FILES_PER_SEC = 100;
 const MIN_INTERVAL_MS = 1000 / MAX_FILES_PER_SEC; // 100 ms
 
-// 1. Producer: yields JSON file paths
-async function* produceJsonFilePaths(dir) {
-  const handle = await opendir(dir);
-  for await (const entry of handle) {
-    if (entry.isFile() && entry.name.endsWith('.json')) {
-      yield path.join(dir, entry.name);
-    }
+//Generator function to yield file paths
+async function* generateFilePaths(dir) {
+  //Open the directory using the Node.js opendir function, which returns a directory handle.
+  //The handle is an async iterable that yields Dirent objects representing the entries in
+  //the directory. The for-await-of loop is used to iterate over the entries and check if
+  //they are files with a .json extension. If so, the full path is yielded using path.join.
+  const fsDir = await opendir(dir);
+
+  for await (const entry of fsDir) {
+    if (entry.isFile() && entry.name.endsWith('.json')) yield path.join(dir, entry.name);
   }
 }
 
+//Test the generator function
+const filePaths = generateFilePaths(inputDir);
+
+filePaths.next()
+  .then(first => {
+    if(first.done) {
+      console.log('No JSON files found in the directory.');
+    }
+    else {
+      console.log(`First JSON file found: ${first.value}`);
+    }
+  }
+);
+
+console.log(await filePaths.next()); // This will log the first JSON file path found in the directory
+
+/*
 // 2. Rate limiter: paces items to at least `minIntervalMs` apart using Promises
 async function* paceItems(source, minIntervalMs) {
   let nextAllowedAt = 0;
@@ -82,7 +102,7 @@ async function* consumeJsonToObjectRefs(filePaths) {
 const objectsById = new Map();
 
 await pipeline(
-  produceJsonFilePaths(inputDir),
+  generateFilePaths(inputDir),
   (source) => paceItems(source, MIN_INTERVAL_MS),
   consumeJsonToObjectRefs,
   async function* (records) {
@@ -91,3 +111,4 @@ await pipeline(
     }
   }
 );
+*/
