@@ -17,7 +17,8 @@
     "dev": "nodemon --env-file=../.env src/server/index.js",
     "start": "node --env-file=../.env src/server/index.js",
     "dkrdev": "nodemon src/server/index.js",
-    "dkrprod": "node src/server/index.js"
+    "dkrprod": "node src/server/index.js",
+    "dplProcessDBs": "node ./src/share/scripts/dplProcessDBs"
   },
   "dependencies": {
     "cors": "^2.8.6",
