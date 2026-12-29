@@ -105,6 +105,21 @@ const createAddrObj = addr => {
     //Relevant for all addresses. I.e. primary, registered, mailing, multilingual (prim & reg) and linkage
     if(streetAddress?.line1) objAddr.line1 = streetAddress.line1;
     if(streetAddress?.line2) objAddr.line2 = streetAddress.line2;
+    objAddr.custLine1 = (() => {
+        if(streetAddress?.line1) {
+            return streetAddress.line1
+        }
+
+        if(streetAddress?.streetName && streetAddress?.streetNumber) {
+            return `${streetAddress.streetName} ${streetAddress.streetNumber}`
+        }
+
+        if(postOfficeBox?.postOfficeBoxNumber) {
+            return `Pobox ${postOfficeBox.postOfficeBoxNumber}`
+        }
+
+        return '';
+    })();
 
     if(postalCode) objAddr.postalCode = postalCode;
 

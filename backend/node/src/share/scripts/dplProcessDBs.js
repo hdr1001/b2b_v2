@@ -64,6 +64,7 @@ class FlattenDplDBs extends Transform {
                 dbs.map121.duns,
                 dbs.map121.primaryName,
 
+                //Company information
                 ...dbs.tradeStylesToArr(1),
 
                 dbs.map121.startDate,
@@ -71,17 +72,92 @@ class FlattenDplDBs extends Transform {
                 dbs.map121.opStatus,
                 dbs.map121.opStatusDate,
 
-                ...dbs.addrsToArr(
+                ...dbs.addrsToArr( //Primary address
                     [ consts.objs.addr.prim ],
                     [ 'line1' , 'line2', 'town', 'region', 'region_abbr', 'country_iso', 'postalCode', 'lat', 'long' ],
                 ),
 
-                ...dbs.addrsToArr(
+                ...dbs.addrsToArr( //Mail address
                     [ consts.objs.addr.mail ],
-                    [ 'line1', 'poBox', 'town', 'region', 'region_abbr', 'country_iso', 'postalCode' ],
+                    [ 'custLine1',/* 'poBox', */ 'town', 'region', 'region_abbr', 'country_iso', 'postalCode' ],
+                ),
+
+                ...dbs.regNumsToArr( //Preferred, LEI or other
+                    [ 'regNum', 'desc', 'prio' ],
+                    { solely: [ 0, 2, 3 ] },
+                    2
+                ),
+
+                ...dbs.regNumsToArr( //VAT numbers
+                    [ 'regNum', 'desc', 'isVAT' ],
+                    { solely: [ 1 ] },
+                    1
+                ),
+
+                ...dbs.telsToArr(1),
+
+                ...dbs.indsCodesToArr( //SIC 87
+                    [ 'code', 'desc' ],
+                    { solely: [ 399 ] },
+                    6
+                ),
+
+                ...dbs.indsCodesToArr( //NACE v2.1
+                    [ 'code' ],
+                    { solely: [ 43665 ] },
+                    6
+                ),
+/*
+                ...dbs.finsToYrlyRevUsd(
+                    [ 'finStmt_to_date', 'finStmt_infoScope', 'finStmt_reliab', 'finStmt_unit', 'amt' ],
+                    { 
+                        reliab: { prios: consts.prios.reliability },
+                        infoScope: { prios: consts.prios.infoScope }
+                    },
+                    1
+                ),
+*/
+                ...dbs.numEmplToArr( //individual, HQ & empl here (prefer estimated over modelled)
+                    [ 'value', 'reliab', 'infoScope', 'date' ], 
+                    {
+                        reliab: { solely: [], prios: [ 9092, 9093, 9094 ] },
+                        infoScope: { solely: [ 9066, 9068, 36430 ], prios: consts.prios.infoScope }
+                    },
+                    1,
+                ),
+
+                ...dbs.numEmplToArr( //consolidated, empl total (prefer estimated over modelled)
+                    [ 'value', 'reliab', 'infoScope', 'date' ], 
+                    {
+                        reliab: { solely: [], prios: [ 9092, 9093, 9094 ] },
+                        infoScope: { solely: [ 9067, 36429 ], prios: consts.prios.infoScope }
+                    },
+                    1,
                 ),
 
                 dbs.map121.SMB,
+
+                ...dbs.lglFormsToArr( //Three levels of legal form
+                    [ consts.objs.lglForm.tbl197, consts.objs.lglForm.tbl750, consts.objs.lglForm.tbl4 ],
+                    [ 'code', 'desc' ]
+                ),
+
+                //dbs.org.investigationDate, //Date last investigation
+
+                //Hierarchies & Connections
+                dbs.org.corporateLinkage?.globalUltimateFamilyTreeMembersCount,
+
+                ...dbs.corpLinkageToArr(
+                    [ consts.objs.linkLvl.oneLevelUp ],
+                    [ 'duns', 'name', 'hq', 'postalCode', 'town', 'region_abbr', 'country_iso' ],
+                ),
+
+                ...dbs.corpLinkageToArr(
+                    [ consts.objs.linkLvl.domUlt, consts.objs.linkLvl.gblUlt ],
+                    [ 'duns', 'name', 'postalCode', 'town', 'region_abbr', 'country_iso' ],
+                ),
+
+                //Principals & Contacts
 
                 dbs.transactionTimestamp(),
                 dbs.respStatusOk,

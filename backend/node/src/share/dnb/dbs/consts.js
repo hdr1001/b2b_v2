@@ -176,9 +176,9 @@ const consts = {
         numEmpl: [ 'value', 'reliab', 'reliab_prio', 'infoScope', 'infoScope_prio', 'date' ],
         yrlyRev: [ 'finStmt_to_date', 'finStmt_infoScope', 'finStmt_infoScope_prio', 'finStmt_reliab',
                         'finStmt_reliab_prio', 'finStmt_unit', 'amt', 'curr', 'formatted_amt' ],
-        addr: [ 'street_num' , 'street_name', 'line1', 'line2', 'town', 'minor_town', 'county', 'region',
-                    'region_abbr', 'region_iso_name', 'region_iso_code', 'country', 'country_iso', 'continent', 
-                    'postalCode', 'postalCode_pos', 'poBox', 'lat', 'long', 'lang', 'precis' ],
+        addr: [ 'street_num' , 'street_name', 'line1', 'line2', 'custLine1', 'town', 'minor_town', 'county', 
+                    'region','region_abbr', 'region_iso_name', 'region_iso_code', 'country', 'country_iso', 
+                    'continent', 'postalCode', 'postalCode_pos', 'poBox', 'lat', 'long', 'lang', 'precis' ],
         lglForm: [ 'code', 'desc' ],
         corpSize: [ 'value', 'curr', 'unit', 'reliab', 'infoScope' ],
         //Principals & Contacts data-elements

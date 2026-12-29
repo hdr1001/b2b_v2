@@ -35,23 +35,29 @@ function iniCorpLinks(corporateLinkage) {
     if(!corporateLinkage || isObjectEmpty(corporateLinkage)) return corpLinks;
 
     //Create the global ultimate object
-    corpLinks.gblUlt = createAddrObj({
-        lbl: consts.objs.linkLvl.gblUlt.lbl,
-        addr: corporateLinkage.globalUltimate?.primaryAddress
-    });
+    if(!isObjectEmpty(corporateLinkage.globalUltimate)) {
+        corpLinks.gblUlt = createAddrObj({
+            lbl: consts.objs.linkLvl.gblUlt.lbl,
+            addr: corporateLinkage.globalUltimate.primaryAddress
+        });
 
-    corpLinks.gblUlt.duns = corporateLinkage.globalUltimate?.duns;
-    corpLinks.gblUlt.name = corporateLinkage.globalUltimate?.primaryName;
+        corpLinks.gblUlt.duns = corporateLinkage.globalUltimate.duns;
+        corpLinks.gblUlt.name = corporateLinkage.globalUltimate.primaryName;
+    }
+
     corpLinks.gblUlt.lbl = consts.objs.linkLvl.gblUlt.lbl;
 
     //Create the domestic ultimate object
-    corpLinks.domUlt = createAddrObj({
-        lbl: consts.objs.linkLvl.domUlt.lbl,
-        addr: corporateLinkage.domesticUltimate?.primaryAddress
-    });
+    if(!isObjectEmpty(corporateLinkage.domesticUltimate)) {
+        corpLinks.domUlt = createAddrObj({
+            lbl: consts.objs.linkLvl.domUlt.lbl,
+            addr: corporateLinkage.domesticUltimate.primaryAddress
+        });
 
-    corpLinks.domUlt.duns = corporateLinkage.domesticUltimate?.duns;
-    corpLinks.domUlt.name = corporateLinkage.domesticUltimate?.primaryName;
+        corpLinks.domUlt.duns = corporateLinkage.domesticUltimate.duns;
+        corpLinks.domUlt.name = corporateLinkage.domesticUltimate.primaryName;
+    }
+    
     corpLinks.domUlt.lbl = consts.objs.linkLvl.domUlt.lbl;
 
     //Create the oneLevelUp object (i.e. HQ or parent)
@@ -68,14 +74,17 @@ function iniCorpLinks(corporateLinkage) {
         };
     }
 
-    corpLinks.oneLevelUp = createAddrObj({
-        lbl: consts.objs.linkLvl.oneLevelUp.lbl,
-        addr: olu.primaryAddress
-    });
+    if(!isObjectEmpty(olu)) {
+        corpLinks.oneLevelUp = createAddrObj({
+            lbl: consts.objs.linkLvl.oneLevelUp.lbl,
+            addr: olu.primaryAddress
+        });
 
-    corpLinks.oneLevelUp.duns = olu.duns;
-    corpLinks.oneLevelUp.name = olu.primaryName;
-    corpLinks.oneLevelUp.hq = oluIsHQ;
+        corpLinks.oneLevelUp.duns = olu.duns;
+        corpLinks.oneLevelUp.name = olu.primaryName;
+        corpLinks.oneLevelUp.hq = oluIsHQ;
+    }
+
     corpLinks.oneLevelUp.lbl = consts.objs.linkLvl.oneLevelUp.lbl;
 
     return corpLinks;
