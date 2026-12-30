@@ -380,4 +380,7 @@ export default class DplDBs {
 
     //Return an array, of predefined length, containing information about an entity's linkage roles
     corpLinkageRolesToArr = (arrFlds, numRoles, bLabel, labelSize) => hc.corpLinkageRolesToArr(this.org.corporateLinkage, arrFlds, numRoles, bLabel, labelSize);
+
+    //Return a boolean (or null) indicating whether or not an entity fulfills a particular fam tree role
+    hasFamTreeRole = code => hc.hasFamTreeRole(this.org.corporateLinkage, code);
 }

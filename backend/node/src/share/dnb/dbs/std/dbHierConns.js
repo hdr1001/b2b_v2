@@ -169,8 +169,23 @@ function corpLinkageRolesToArr(corpLink, arrFlds, numRoles, bLabel, labelSize) {
     return rightSizeArr(retArr, numRoles === -1 ? -1 : arrFlds.length * numRoles);
 }
 
+//Function hasFamTreeRole returns a boolean reflecting whether or not an entity
+//fulfills a particular family tree role. null is returned if not part of a tree.
+//
+//The two function parameters
+//1. corpLink, reference to the organization relationships attribute
+//2. code, integer code value representing a specific family tree roles
+function hasFamTreeRole(corpLink, code) {
+    if(corpLink && corpLink.familytreeRolesPlayed && corpLink.familytreeRolesPlayed.length ) {
+        return corpLink.familytreeRolesPlayed.some(elem => elem.dnbCode === code)
+    }
+
+    return null;
+}
+
 export default {
     iniCorpLinks,
     corpLinkageToArr,
-    corpLinkageRolesToArr
+    corpLinkageRolesToArr,
+    hasFamTreeRole
 };

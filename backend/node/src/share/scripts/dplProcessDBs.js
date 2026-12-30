@@ -59,17 +59,19 @@ class FlattenDplDBs extends Transform {
     _transform(dbs, encoding, callback) {
         try {
             const row = [
-                dbs.map121.inqDuns,
+                //dbs.map121.inqDuns, //Inquiry DUNS
 
+                //Common data-elements
                 dbs.map121.duns,
                 dbs.map121.primaryName,
+                //dbs.map121.countryISO,
 
                 //Company information
-                ...dbs.tradeStylesToArr(1),
+                ...dbs.tradeStylesToArr(1), //Include one tradestyle name
 
                 dbs.map121.startDate,
 
-                dbs.map121.opStatus,
+                dbs.map121.opStatus, //Active or OOB
                 dbs.map121.opStatusDate,
 
                 ...dbs.addrsToArr( //Primary address
@@ -94,7 +96,7 @@ class FlattenDplDBs extends Transform {
                     1
                 ),
 
-                ...dbs.telsToArr(1),
+                ...dbs.telsToArr(1), //Included one telephone number
 
                 ...dbs.indsCodesToArr( //SIC 87
                     [ 'code', 'desc' ],
@@ -107,8 +109,8 @@ class FlattenDplDBs extends Transform {
                     { solely: [ 43665 ] },
                     6
                 ),
-/*
-                ...dbs.finsToYrlyRevUsd(
+
+                ...dbs.finsToYrlyRevUsdArr( //Yearly revenue in USD
                     [ 'finStmt_to_date', 'finStmt_infoScope', 'finStmt_reliab', 'finStmt_unit', 'amt' ],
                     { 
                         reliab: { prios: consts.prios.reliability },
@@ -116,7 +118,7 @@ class FlattenDplDBs extends Transform {
                     },
                     1
                 ),
-*/
+
                 ...dbs.numEmplToArr( //individual, HQ & empl here (prefer estimated over modelled)
                     [ 'value', 'reliab', 'infoScope', 'date' ], 
                     {
@@ -145,14 +147,21 @@ class FlattenDplDBs extends Transform {
                 //dbs.org.investigationDate, //Date last investigation
 
                 //Hierarchies & Connections
-                dbs.org.corporateLinkage?.globalUltimateFamilyTreeMembersCount,
+                dbs.org.corporateLinkage?.globalUltimateFamilyTreeMembersCount, //Member count
 
-                ...dbs.corpLinkageToArr(
+                //dbs.hasFamTreeRole(12775), //Is global ultimate
+
+                ...dbs.corpLinkageRolesToArr( //Most prominent family tree role
+                    [ 'desc' ],
+                    1
+                ),
+
+                ...dbs.corpLinkageToArr( //HQ or parent details
                     [ consts.objs.linkLvl.oneLevelUp ],
                     [ 'duns', 'name', 'hq', 'postalCode', 'town', 'region_abbr', 'country_iso' ],
                 ),
 
-                ...dbs.corpLinkageToArr(
+                ...dbs.corpLinkageToArr( //Domestic and global ultimate details
                     [ consts.objs.linkLvl.domUlt, consts.objs.linkLvl.gblUlt ],
                     [ 'duns', 'name', 'postalCode', 'town', 'region_abbr', 'country_iso' ],
                 ),
