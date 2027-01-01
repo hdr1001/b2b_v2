@@ -360,11 +360,13 @@ export default class DplDBs {
     /* Methods relevant for data block Principals & Contacts */
     //
 
+    principalsSummToArr = (arrFlds, bLabel, labelSize) => pc.principalsSummToArr(this.org.principalsSummary, arrFlds, bLabel, labelSize);
+
     //Return an array, of predefined length, containing information about an entity's principals
     principalsToArr = (arrFlds, numPrins, bLabel, labelSize) => {
-        if(!this.org.prins) this.org.prins = pc.iniPrinArr(this.org.mostSeniorPrincipal, this.org.currentPrincipals);
+        if(!this.org.prins) this.org.prins = pc.iniPrinsArr(this.org.mostSeniorPrincipal, this.org.currentPrincipals);
 
-        return pc.prinsToArr(this.org.prins, arrFlds, numPrins, bLabel, labelSize);
+        return pc.principalsToArr(this.org.prins, arrFlds, numPrins, bLabel, labelSize);
     }
 
     //

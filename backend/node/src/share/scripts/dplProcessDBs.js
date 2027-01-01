@@ -167,6 +167,16 @@ class FlattenDplDBs extends Transform {
                 ),
 
                 //Principals & Contacts
+                ...dbs.principalsSummToArr( //List the Principals summary details
+                    [ 'count', 'other_assn_count', 'inact_assn_count', 'fav_inact_assn_count',
+                         'unfav_inact_assn_count', 'detr_prin_count', 'detr_prin_perc' ]
+                ),
+
+                ...dbs.principalsToArr( //List the Principals details
+                    [ 'name', 'utf8_name', 'assn_start_date', 'gender', 'titles' , 'mgmt_resp', 'most_senior',
+                        'type', 'duns', 'birthdate', 'birth_addr', 'res_country_iso', 'tel', 'natl', 'sign_auth' ],
+                    3
+                ),
 
                 dbs.transactionTimestamp(),
                 dbs.respStatusOk,
@@ -219,3 +229,32 @@ async function execPipeline() {
 }
 
 execPipeline();
+
+/* Header
+duns|name|ts_name|strt_date|op_status|op_status_date|
+addr_line1|addr_line2|addr_town|addr_region|addr_region_abbr|addr_country_iso|addr_postalCode|addr_lat|addr_long|
+mail_addr_custLine1|mail_addr_town|mail_addr_region|mail_addr_region_abbr|mail_addr_country_iso|mail_addr_postalCode|
+regNum_1|desc_1|prio_1|regNum_2|desc_2|prio_2|regNum_3|desc_3|isVAT_3|tel|
+SIC_1_code|SIC_1_desc|SIC_2_code|SIC_2_desc|SIC_3_code|SIC_3_desc|SIC_4_code|SIC_4_desc|SIC_5_code|SIC_5_desc|SIC_6_code|SIC_6_desc|
+NACE_1|NACE_2|NACE_3|NACE_4|NACE_5|NACE_6|
+finStmt_to_date|finStmt_infoScope|finStmt_reliab|finStmt_unit|yrly_rev|
+num_empl_value|num_empl_reliab|num_empl_infoScope|num_empl_date|
+cons_num_empl_value|cons_num_empl_reliab|cons_num_empl_infoScope|cons_num_empl_date|SMB|
+lgl_form_code_197|lgl_form_desc_197|lgl_form_code_750|lgl_form_desc_750|lgl_form_code_4|lgl_form_desc_4|
+fam_tree_count|most_prominent_ft_role|
+olu_duns|olu_name|olu_hq|olu_postalCode|olu_town|olu_region_abbr|olu_country_iso|
+dom_ult_duns|dom_ult_name|dom_ult_postalCode|dom_ult_town|dom_ult_region_abbr|dom_ult_country_iso|
+gbl_ult_duns|gbl_ult_name|gbl_ult_postalCode|gbl_ult_town|gbl_ult_region_abbr|gbl_ult_country_iso|
+prins_count|prins_other_assn_count|prins_inact_assn_count|prins_fav_inact_assn_count|prins_unfav_inact_assn_count|
+prins_detr_prin_count|prins_detr_prin_perc|
+prin_01_name|prin_01_utf8_name|prin_01_assn_start_date|prin_01_gender|prin_01_titles|prin_01_mgmt_resp|
+prin_01_most_senior|prin_01_type|prin_01_duns|prin_01_birthdate|prin_01_birth_addr|prin_01_res_country_iso|
+prin_01_tel|prin_01_natl|prin_01_sign_auth|
+prin_02_name|prin_02_utf8_name|prin_02_assn_start_date|prin_02_gender|prin_02_titles|prin_02_mgmt_resp|
+prin_02_most_senior|prin_02_type|prin_02_duns|prin_02_birthdate|prin_02_birth_addr|prin_02_res_country_iso|
+prin_02_tel|prin_02_natl|prin_02_sign_auth|
+prin_03_name|prin_03_utf8_name|prin_03_assn_start_date|prin_03_gender|prin_03_titles|prin_03_mgmt_resp|
+prin_03_most_senior|prin_03_type|prin_03_duns|prin_03_birthdate|prin_03_birth_addr|prin_03_res_country_iso|
+prin_03_tel|prin_03_natl|prin_03_sign_auth|
+trans_date|trans_ok
+*/

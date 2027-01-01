@@ -120,30 +120,57 @@ function createCustPrin(objPrin) {
 }
 
 //Initialize the custom principals array
-function iniPrinArr(mostSenior, arrCurrPrin) {
+function iniPrinsArr(mostSenior, arrCurrPrin) {
     if(!mostSenior) return [];
 
-    let arrPrin = [ createCustPrin(mostSenior) ];
+    let arrPrincipals = [ createCustPrin(mostSenior) ];
 
-    arrPrin[0].most_senior = true;
+    arrPrincipals[0].most_senior = true;
 
-    if(!arrCurrPrin || arrCurrPrin.length === 0) return arrPrin;
+    if(!arrCurrPrin || arrCurrPrin.length === 0) return arrPrincipals;
 
-    return arrPrin.concat(arrCurrPrin.map( createCustPrin ));
+    return arrPrincipals.concat(arrCurrPrin.map( createCustPrin ));
 }
 
-//Function prinsToArr returns an array, of predefined length, containing 
-//attributes as they relate to the principal's of a company
+function principalsSummToArr(principalsSumm, arrFlds, bLabel, labelSize) {
+    if(bLabel) {
+        const lblPrinSumm = consts.labels.prin[labelSize];
+
+        return 
+    }
+
+    let retArr = [];
+
+    if(principalsSumm && Object.keys(principalsSumm).length && arrFlds.length) {
+        retArr = arrFlds.map(fld => {
+            switch(fld) {
+                case 'count': return principalsSumm.currentPrincipalsCount;
+                case 'other_assn_count': return principalsSumm.otherAssociationsCount;
+                case 'inact_assn_count': return principalsSumm.inactiveAssociationsCount;
+                case 'fav_inact_assn_count': return principalsSumm.favorableInactiveAssociationsCount;
+                case 'unfav_inact_assn_count': return principalsSumm.unfavorableInactiveAssociationsCount;
+                case 'detr_prin_count': return principalsSumm.detrimentalPrincipalsCount;
+                case 'detr_prin_perc': return principalsSumm.detrimentalPrincipalsPercentage;
+                default: return null;
+            }
+        })
+    }
+
+    return rightSizeArr(retArr, arrFlds.length);
+}
+
+//Function principalsToArr returns an array, of predefined length, 
+//containing attributes related to the principals of a company 
 //
 //The function returns fields as listed in consts.flds.prin
 //
 //The five function parameters
-//1. arrPrins, the principal array contructed in function iniPrinArr
+//1. arrPrins, the principal array contructed in function iniPrinsArr
 //2. arrFlds, the array of field names to include in the returned array
 //3. numPrins, the number of principals listed in the return array
 //4. bLabel, specify true for the element labels to be returned
 //5. labelSize, specify the length of the label string
-function prinsToArr(arrPrins, arrFlds, numPrins, bLabel, labelSize) {
+function principalsToArr(arrPrins, arrFlds, numPrins, bLabel, labelSize) {
     if(bLabel) {
         const lblPrin = consts.labels.prin[labelSize];
 
@@ -156,6 +183,7 @@ function prinsToArr(arrPrins, arrFlds, numPrins, bLabel, labelSize) {
 }
 
 export default {
-    iniPrinArr,
-    prinsToArr
+    iniPrinsArr,
+    principalsSummToArr,
+    principalsToArr
 };

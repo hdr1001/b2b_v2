@@ -157,6 +157,14 @@ const consts = {
         role: [ 'role', 'role', 'role' ],
         corp: [ 'corp', 'corporate', 'corporate' ],
         struct: [ 'struct', 'structure', 'structure' ],
+        prinSumm: [ 'prin summ', 'principal summary', 'principal summary' ],
+        count: [ 'count', 'count', 'count' ],
+        other: [ 'other', 'other', 'other' ],
+        inact: [ 'inact', 'inactive', 'inactive' ],
+        fav: [ 'fav', 'favorable', 'favorable'],
+        fav: [ 'unfav', 'unfavorable', 'unfavorable'],
+        detr: [ 'detr', 'detrimental', 'detrimental'],
+        perc: [ 'perc', 'percentage', 'percentage' ]
     },
     prios: {
         summary: [ 32456, 32463, 32469, 32461, 33960, 32468, 32464 ], //Short profile, fin perf, strategy summary, ops summary, history, sales & marketing, geo reach 
@@ -182,6 +190,8 @@ const consts = {
         lglForm: [ 'code', 'desc' ],
         corpSize: [ 'value', 'curr', 'unit', 'reliab', 'infoScope' ],
         //Principals & Contacts data-elements
+        prinSumm: [ 'count', 'other_assn_count', 'inact_assn_count', 'fav_inact_assn_count',
+            'unfav_inact_assn_count', 'detr_prin_count', 'detr_prin_perc' ],
         prin: [
             //level 1 and 2 
             'name', 'first_name', 'middle_name', 'last_name', 'pre_name', 'suff_name',
