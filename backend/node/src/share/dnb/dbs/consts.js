@@ -162,7 +162,7 @@ const consts = {
         other: [ 'other', 'other', 'other' ],
         inact: [ 'inact', 'inactive', 'inactive' ],
         fav: [ 'fav', 'favorable', 'favorable'],
-        fav: [ 'unfav', 'unfavorable', 'unfavorable'],
+        unfav: [ 'unfav', 'unfavorable', 'unfavorable'],
         detr: [ 'detr', 'detrimental', 'detrimental'],
         perc: [ 'perc', 'percentage', 'percentage' ]
     },

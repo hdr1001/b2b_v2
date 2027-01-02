@@ -360,11 +360,11 @@ export default class DplDBs {
     /* Methods relevant for data block Principals & Contacts */
     //
 
-    principalsSummToArr = (arrFlds, bLabel, labelSize) => pc.principalsSummToArr(this.org.principalsSummary, arrFlds, bLabel, labelSize);
+    principalsSummToArr = (arrFlds, bLabel, labelSize) => pc.principalsSummToArr(this.org.principalsSummary || {}, arrFlds, bLabel, labelSize);
 
     //Return an array, of predefined length, containing information about an entity's principals
     principalsToArr = (arrFlds, numPrins, bLabel, labelSize) => {
-        if(!this.org.prins) this.org.prins = pc.iniPrinsArr(this.org.mostSeniorPrincipal, this.org.currentPrincipals);
+        if(!this.org.prins) this.org.prins = pc.iniPrinsArr(this.org.mostSeniorPrincipal || {}, this.org.currentPrincipals || []);
 
         return pc.principalsToArr(this.org.prins, arrFlds, numPrins, bLabel, labelSize);
     }
@@ -375,14 +375,15 @@ export default class DplDBs {
 
     //Return an array containing information about an entity's linkage levels
     corpLinkageToArr = (arrLinkLvls, arrFlds, bLabel, labelSize) => {
-        if(!this.org.corpLinks) this.org.corpLinks = hc.iniCorpLinks(this.org.corporateLinkage);
+        if(!this.org.corpLinks) this.org.corpLinks = hc.iniCorpLinks(this.org.corporateLinkage || {});
 
         return hc.corpLinkageToArr(this.org.corpLinks, arrLinkLvls, arrFlds, bLabel, labelSize);
     }
 
     //Return an array, of predefined length, containing information about an entity's linkage roles
-    corpLinkageRolesToArr = (arrFlds, numRoles, bLabel, labelSize) => hc.corpLinkageRolesToArr(this.org.corporateLinkage, arrFlds, numRoles, bLabel, labelSize);
+    corpLinkageRolesToArr = (arrFlds, numRoles, bLabel, labelSize) =>
+        hc.corpLinkageRolesToArr(this.org.corporateLinkage || {}, arrFlds, numRoles, bLabel, labelSize);
 
     //Return a boolean (or null) indicating whether or not an entity fulfills a particular fam tree role
-    hasFamTreeRole = code => hc.hasFamTreeRole(this.org.corporateLinkage, code);
+    hasFamTreeRole = code => hc.hasFamTreeRole(this.org.corporateLinkage || {}, code);
 }

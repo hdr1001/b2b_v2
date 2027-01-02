@@ -132,11 +132,22 @@ function iniPrinsArr(mostSenior, arrCurrPrin) {
     return arrPrincipals.concat(arrCurrPrin.map( createCustPrin ));
 }
 
+//Function principalsSummToArr returns an array containing high level
+//information related to the principals of a company. The length of 
+//the returned array is equal to the length of the arrFlds parameter.
+//
+//The function returns fields as listed in consts.flds.prinSumm
+//
+//The four function parameters
+//1. principalsSumm, the principal summary object
+//2. arrFlds, the array of field names to include in the returned array
+//3. bLabel, specify true for the element labels to be returned
+//4. labelSize, specify the length of the label string
 function principalsSummToArr(principalsSumm, arrFlds, bLabel, labelSize) {
     if(bLabel) {
-        const lblPrinSumm = consts.labels.prin[labelSize];
+        const lblPrinSumm = consts.labels.prinSumm[labelSize];
 
-        return 
+        return arrFlds.map( fld => fldToLabel( fld, labelSize, lblPrinSumm ) );
     }
 
     let retArr = [];
